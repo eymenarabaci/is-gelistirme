@@ -1,0 +1,29 @@
+{
+  "name": "hyperbee-oauth-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "İş Geliştirme Portal — Ücretsiz Google Drive & GitHub Tek Tık OAuth Köprüsü",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BRIDGE_SECRET": {
+        "description": "Token şifreleme anahtarı (en az 32 karakter rastgele bir metin yazın)."
+      },
+      "GOOGLE_CLIENT_ID": {
+        "description": "Google Cloud OAuth 2.0 Web Client ID (Drive kullanmayacaksanız boş bırakabilirsiniz)."
+      },
+      "GOOGLE_CLIENT_SECRET": {
+        "description": "Google Cloud OAuth 2.0 Web Client Secret (Drive kullanmayacaksanız boş bırakabilirsiniz)."
+      },
+      "GITHUB_CLIENT_ID": {
+        "description": "GitHub OAuth App Client ID — Device Flow açık (GitHub kullanmayacaksanız boş bırakabilirsiniz)."
+      }
+    }
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

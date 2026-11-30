@@ -1,0 +1,12 @@
+name = "hyperbee-oauth-bridge"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# Deploy commands:
+#   cd workers/oauth-bridge
+#   npx wrangler login
+#   npx wrangler secret put BRIDGE_SECRET          # 32+ char random string
+#   npx wrangler secret put GOOGLE_CLIENT_ID       # Google Cloud OAuth 2.0 Web Client ID
+#   npx wrangler secret put GOOGLE_CLIENT_SECRET   # Google Cloud OAuth 2.0 Web Client Secret
+#   npx wrangler secret put GITHUB_CLIENT_ID       # GitHub OAuth App Client ID (Device Flow enabled)
+#   npx wrangler deploy
