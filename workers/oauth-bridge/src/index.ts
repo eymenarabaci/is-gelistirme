@@ -188,7 +188,7 @@ export default {
       return jsonResponse({ ok: false, status: 'error', error: String(data.error_description || err || 'Yetkilendirme başarısız.') }, 400);
     }
 
-    // 3) Google Drive OAuth — Başlat (drive.file: non-sensitive kapsam)
+    // 3) Google Drive OAuth — Başlat (mevcut tüm Drive ekip/görev klasörleri dahil tam erişim)
     if (path === '/google/start' && request.method === 'GET') {
       if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !getBridgeSecret(env)) {
         return callbackHtml({ ok: false, error: 'Worker üzerinde GOOGLE_CLIENT_ID / SECRET / BRIDGE_SECRET eksik.' });
@@ -199,7 +199,7 @@ export default {
       authUrl.searchParams.set('client_id', env.GOOGLE_CLIENT_ID);
       authUrl.searchParams.set('redirect_uri', redirectUri);
       authUrl.searchParams.set('response_type', 'code');
-      authUrl.searchParams.set('scope', 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email');
+      authUrl.searchParams.set('scope', 'https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/userinfo.email');
       authUrl.searchParams.set('access_type', 'offline');
       authUrl.searchParams.set('prompt', 'consent');
       authUrl.searchParams.set('state', state);
