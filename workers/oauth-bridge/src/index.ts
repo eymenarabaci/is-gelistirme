@@ -124,17 +124,24 @@ export default {
       if (!clientId) {
         return jsonResponse({ ok: false, error: 'GitHub OAuth Client ID tanımlı değil (GITHUB_CLIENT_ID).' }, 400);
       }
+      const formParams = new URLSearchParams({ client_id: clientId });
+      // GitHub Apps (Iv...) kendi ayarlı izinlerini kullanır; yalnızca klasik OAuth App'lerde scope gönderilir.
+      if (!clientId.startsWith('Iv')) {
+        formParams.set('scope', body.scope || 'repo read:user');
+      }
       const res = await fetch('https://github.com/login/device/code', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          client_id: clientId,
-          scope: body.scope || 'repo read:user',
-        }),
+        body: formParams,
       });
       const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
       if (!res.ok || !data.device_code) {
-        return jsonResponse({ ok: false, error: String(data.error_description || data.error || 'GitHub kodu alınamadı.') }, 400);
+        const rawErr = String(data.error_description || data.error || 'GitHub kodu alınamadı.');
+        const friendlyErr =
+          data.error === 'unauthorized_client' || /device[_ ]flow/i.test(rawErr)
+            ? 'GitHub uygulamanızda "Enable Device Flow" seçeneği kapalı. GitHub App ayarlarından "Enable Device Flow" kutucuğunu işaretleyip kaydedin.'
+            : rawErr;
+        return jsonResponse({ ok: false, error: friendlyErr }, 400);
       }
       return jsonResponse({ ok: true, ...data });
     }
